@@ -208,189 +208,38 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .value-v{font-size:13.5px;line-height:1.85;color:var(--txt-pm)}
 
 /* ===== 空间 ===== */
-/* ===== 空间模块样式 ===== */
-/* 顶部空间容器：网格布局，底部留间距 */
-.space-top{
-  display:grid;
-  gap:26px;
-  align-items:end;
-  margin-bottom:34px
-}
-/* 大屏900px以上：改成两栏布局，调整间距 */
-@media (min-width:900px){
-  .space-top{
-    grid-template-columns:1fr auto;
-    gap:48px;
-    margin-bottom:48px
-  }
-}
+.space-top{display:grid;gap:26px;align-items:end;margin-bottom:34px}
+@media (min-width:900px){.space-top{grid-template-columns:1fr auto;gap:48px;margin-bottom:48px}}
+.big-num{font-family:var(--sans);font-weight:700;letter-spacing:-.03em;line-height:1;color:#F5EDDD;font-variant-numeric:tabular-nums}
+.big-num span{font-size:clamp(54px,9vw,104px)}
+.big-num em{font-style:normal;font-size:clamp(18px,2.4vw,26px);color:var(--gold-2);margin-left:8px;letter-spacing:.04em}
+.big-num small{display:block;margin-top:10px;font-size:12.5px;letter-spacing:.1em;color:var(--txt-dm)}
+.zones{display:flex;flex-wrap:wrap;gap:8px}
+@media (min-width:900px){.zones{justify-content:flex-end;max-width:520px}}
+.zone{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line-d);font-size:12.5px;color:#D6CBB8;background:rgba(255,255,255,.02)}
+.zone i{width:4px;height:4px;background:var(--gold);display:block;flex:0 0 auto}
 
-/* 大数字文字样式（统计数字） */
-.big-num{
-  font-family:var(--sans);
-  font-weight:700;
-  letter-spacing:-.03em;
-  line-height:1;
-  color:#F5EDDD;
-  font-variant-numeric:tabular-nums /* 等宽数字，数字对齐好看 */
-}
-/* 大号数字主体 */
-.big-num span{
-  font-size:clamp(54px,9vw,104px) /* 响应式字号：最小54px，最大104px，随视口缩放 */
-}
-/* 数字后面附带小字标注 */
-.big-num em{
-  font-style:normal;
-  font-size:clamp(18px,2.4vw,26px);
-  color:var(--gold-2);
-  margin-left:8px;
-  letter-spacing:.04em
-}
-/* 数字下方说明文字 */
-.big-num small{
-  display:block;
-  margin-top:10px;
-  font-size:12.5px;
-  letter-spacing:.1em;
-  color:var(--txt-dm)
-}
-
-/* 标签容器，弹性自动换行 */
-.zones{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px
-}
-/* 大屏：标签靠右，限制最大宽度 */
-@media (min-width:900px){
-  .zones{
-    justify-content:flex-end;
-    max-width:520px
-  }
-}
-/* 单个标签样式 */
-.zone{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:8px 14px;
-  border:1px solid var(--line-d);
-  font-size:12.5px;
-  color:#D6CBB8;
-  background:rgba(255,255,255,.02)
-}
-/* 标签前面小圆点 */
-.zone i{
-  width:4px;
-  height:4px;
-  background:var(--gold);
-  display:block;
-  flex:0 0 auto
-}
-
-/* ===================== 图片画廊网格 ===================== */
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(2,1fr); /* 移动端2列 */
-  gap:10px;
-  grid-auto-rows:150px /* 移动端默认行高 */
-}
-/* 760px以上大屏：12栏网格 */
-@media (min-width:760px){
-  .gallery{
-    grid-template-columns:repeat(12,1fr);
-    gap:14px;
-    grid-auto-rows:290px
-  }
-}
-/* 画廊里每一个图容器 */
-.gallery figure{
-  position:relative;
-  margin:0;
-  overflow:hidden; /* 超出部分隐藏，缩放不会溢出 */
-  background:#181310
-}
-/* 画廊图片：铺满容器，裁切适配 */
-.gallery figure img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:transform .9s var(--ease) /* hover动画过渡 */
-}
-/* 鼠标悬浮图片轻微放大 */
-.gallery figure:hover img{
-  transform:scale(1.04)
-}
-/* 图片底部文字说明浮层 */
-.gallery figcaption{
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:0;
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  gap:8px;
-  padding:36px 12px 10px;
-  background:linear-gradient(to top,rgba(8,7,6,.82),rgba(8,7,6,.12) 60%,transparent);
-  font-size:12px;
-  color:#F1E8D6;
-  letter-spacing:.06em
-}
-/* 浮层里金色小字 */
-.gallery figcaption span{
-  font-size:10.5px;
-  letter-spacing:.16em;
-  color:var(--gold-2)
-}
-
-/* 画廊不同占宽类：移动端 */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;grid-auto-rows:150px}
+@media (min-width:760px){.gallery{grid-template-columns:repeat(12,1fr);gap:14px;grid-auto-rows:290px}}
+.gallery figure{position:relative;margin:0;overflow:hidden;background:#181310}
+.gallery figure img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:36px 12px 10px;background:linear-gradient(to top,rgba(8,7,6,.82),rgba(8,7,6,.12) 60%,transparent);font-size:12px;color:#F1E8D6;letter-spacing:.06em}
+.gallery figcaption span{font-size:10.5px;letter-spacing:.16em;color:var(--gold-2)}
 .g-hero{grid-column:span 2}
 .g-wide{grid-column:span 2}
 .g-tall{grid-column:span 1}
 .g-land{grid-column:span 1}
-/* 大屏下网格跨列占比 */
 @media (min-width:760px){
-  .g-hero{grid-column:span 6}    /* 大图跨6格 */
-  .g-tall{grid-column:span 3}    /* 竖图跨3格 */
-  .g-land{grid-column:span 4}   /* 横图跨4格 */
-  .g-wide{grid-column:span 4}    /* 宽图跨4格 */
+  .g-hero{grid-column:span 6}
+  .g-tall{grid-column:span 3}
+  .g-land{grid-column:span 4}
+  .g-wide{grid-column:span 4}
 }
-
-/* ===================== 全景长图模块（pano全景） ===================== */
-.pano{
-  margin-top:14px;
-  position:relative;
-  overflow:hidden;
-  background:#181310 /* 底色，图片空白区域显示深色背景，和网站风格统一 */
-}
-/* 全景图：完整显示整张图，不裁切、不变形 */
-.pano img{
-  width:100%;
-  height:auto;
-  object-fit:contain;
-}
-/* 全景图底部文字浮层 */
-.pano-cap{
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:0;
-  padding:34px 14px 12px;
-  margin:0;
-  font-size:11.5px;
-  letter-spacing:.04em;
-  color:#EFE6D3;
-  background:linear-gradient(to top,rgba(8,7,6,.82),transparent)
-}
-/* 手机端适配，保留contain完整显示，不再固定比例裁切 */
-@media (max-width:759px){
-  .pano img{
-    width:100%;
-    height:auto;
-    object-fit:contain;
-  }
-}
+.pano{margin-top:14px;position:relative;overflow:hidden;background:#181310}
+.pano img{width:100%;aspect-ratio:5/1;object-fit:cover}
+.pano-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;margin:0;font-size:11.5px;letter-spacing:.04em;color:#EFE6D3;background:linear-gradient(to top,rgba(8,7,6,.82),transparent)}
+@media (max-width:759px){.pano img{aspect-ratio:3/1}}
 
 /* ===== 岗位 ===== */
 .jobs-top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:24px}
@@ -645,7 +494,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <!-- ===== 首屏 ===== -->
 <main id="top">
 <section class="hero" aria-label="星秀互娱招聘">
-  <div class="hero-media"><img src="img/image5.jpeg" alt="星秀互娱基地前台大堂与发光的品牌标识墙"></div>
+  <div class="hero-media"><img src="assets/space-front.jpg" alt="星秀互娱基地前台大堂与发光的品牌标识墙"></div>
   <div class="hero-grade" aria-hidden="true"></div>
   <div class="hero-rail" aria-hidden="true">昆明 · 西山区 · 3500 ㎡ 独栋基地</div>
   <div class="hero-inner">
@@ -662,7 +511,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
   <dl class="hero-stats">
     <div><dt><b>3500<em>㎡</em></b><small>独栋孵化基地</small></dt></div>
-    <div><dt><b>9<em>个</em></b><small>在招岗位</small></dt></div>
+    <div><dt><b>7<em>个</em></b><small>在招岗位</small></dt></div>
     <div><dt><b>6786<em>元</em></b><small>直播销售岗 · 本科月收入</small></dt></div>
     <div><dt><b>97.3<em>%</em></b><small>合作院校平均就业率</small></dt></div>
   </dl>
@@ -684,36 +533,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="about-copy reveal">
         <p class="drop">星秀互娱是一家以直播为核心的传媒机构，总部位于昆明市西山区，拥有 3500 平方米独栋基地。专业直播间、虚拟绿幕棚、舞蹈排练厅、化妆造型间与培训教室在同一栋楼里，台前和幕后都不必外借场地。</p>
         <p>我们不把“当主播”当成一份靠运气的工作。账号定位、脚本、灯光、妆造、投流、复盘——每一步都有方法和人带。这也是我们把基地做成孵化器、而不是办公室的原因：进来时你是什么专业并不重要，出去时要有一个能吃饭的本事。</p>
-        <p>目前公司围绕直播产业链设置九个岗位，从台前的主播、主持，到幕后的运营、摄影、AI 创作和人事，再到配套的化妆、舞蹈，形成完整的协作闭环。学生可以按专业背景与个人兴趣，精准对接实习与就业方向。</p>
+        <p>目前公司围绕直播产业链设置七个岗位，从台前的主播、主持，到幕后的运营、摄影和经纪人，再到配套的化妆、舞蹈，形成完整的协作闭环。学生可以按专业背景与个人兴趣，精准对接实习与就业方向。</p>
         <dl class="about-facts">
           <div><b>3500<em>㎡</em></b><small>独栋空间，多板块并行运转</small></div>
-          <div><b>9<em>个</em></b><small>岗位覆盖台前幕后全链条</small></div>
+          <div><b>7<em>个</em></b><small>岗位覆盖台前幕后全链条</small></div>
           <div><b>97.3<em>%</em></b><small>合作院校平均就业率</small></div>
         </dl>
         <p class="addr">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 10-14 0c0 4.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
           昆明市西山区广福美食城雅福园 SY2 栋整栋
         </p>
-		  <p class="addr">
-		  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 10-14 0c0 4.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-		  云南省文山壮族苗族自治州文山市潇湘商贸城9栋2楼
-		</p>
-		<p class="addr">
-		  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 10-14 0c0 4.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-		  云南省文山壮族苗族自治州文山市龙城写字楼19楼
-		</p>
       </div>
       <div class="about-media reveal">
         <figure>
-          <img src="img/office-front.jpg" alt="星秀互娱基地临街入口，门头与星形标识">
+          <img src="assets/office-front.jpg" alt="星秀互娱基地临街入口，门头与星形标识">
           <figcaption>基地临街入口 · 一栋楼装下整个直播链条</figcaption>
         </figure>
         <figure>
-          <img src="img/YCDT.jpg" alt="星秀互娱一楼大厅与休闲洽谈区">
+          <img src="assets/office-lobby.jpg" alt="星秀互娱一楼大厅与休闲洽谈区">
           <figcaption>一层大厅</figcaption>
         </figure>
         <figure>
-          <img src="img/image11.jpeg" alt="基地内部休闲区与洽谈卡座">
+          <img src="assets/space-lounge.jpg" alt="基地内部休闲区与洽谈卡座">
           <figcaption>洽谈与休息区</figcaption>
         </figure>
       </div>
@@ -721,7 +562,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
     <div class="leaders reveal">
       <div class="leader">
-        <img src="img/leader-he.jpg" alt="星秀互娱董事长 何远林">
+        <img src="assets/leader-he.jpg" alt="星秀互娱董事长 何远林">
         <div class="leader-body">
           <span class="leader-role">董事长</span>
           <div class="leader-name">何远林</div>
@@ -729,7 +570,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         </div>
       </div>
       <div class="leader">
-        <img src="img/leader-li.jpg" alt="星秀互娱总经理 李希">
+        <img src="assets/leader-li.jpg" alt="星秀互娱总经理 李希">
         <div class="leader-body">
           <span class="leader-role">总经理</span>
           <div class="leader-name">李 希</div>
@@ -776,35 +617,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
     <div class="gallery reveal">
       <figure class="g-hero">
-        <img src="img/ZDTBJ.jpg" alt="星秀互娱团播直播间，环形灯带与多机位布置">
+        <img src="assets/space-room.jpg" alt="星秀互娱团播直播间，环形灯带与多机位布置">
         <figcaption>团播直播间<span>直播输出</span></figcaption>
       </figure>
       <figure class="g-tall">
-        <img src="img/office-lobby.jpg" alt="直播间内的化妆造型区与补光灯">
+        <img src="assets/space-makeup.jpg" alt="直播间内的化妆造型区与补光灯">
         <figcaption>化妆造型间<span>配套</span></figcaption>
       </figure>
       <figure class="g-tall">
-        <img src="img/image37.jpeg" alt="直播间的摄像机、提词器与灯光设备">
+        <img src="assets/space-device.jpg" alt="直播间的摄像机、提词器与灯光设备">
         <figcaption>设备与灯光<span>幕后</span></figcaption>
       </figure>
       <figure class="g-land">
-        <img src="img/space-class.jpg" alt="基地培训教室内的座席与投影">
+        <img src="assets/space-class.jpg" alt="基地培训教室内的座席与投影">
         <figcaption>舒适休息区<span>环境</span></figcaption>
       </figure>
       <figure class="g-land">
-        <img src="img/hero-stage.jpg" alt="星秀互娱沉浸式舞台直播区，环形灯光装置">
-        <figcaption>内部练歌房<span>设施</span></figcaption>
+        <img src="assets/hero-stage.jpg" alt="星秀互娱沉浸式舞台直播区，环形灯光装置">
+        <figcaption>舞台直播区<span>灯光</span></figcaption>
       </figure>
       <figure class="g-wide">
-        <img src="img/image39.jpeg" alt="开播前，后台正在进行妆造与准备">
+        <img src="assets/space-training.jpg" alt="开播前，后台正在进行妆造与准备">
         <figcaption>开播前的妆造与准备<span>后台</span></figcaption>
       </figure>
     </div>
 
     <figure class="pano reveal">
-      <img src="img/XZ.jpg" alt="星秀互娱基地内部走廊全景"
-	  style="width: 100%;max-width:100%;display: block;margin: 0 auto;">
-      <figcaption class="pano-cap">校企合作，共建实践</figcaption>
+      <img src="assets/space-pano.jpg" alt="星秀互娱基地内部走廊全景">
+      <figcaption class="pano-cap">一整层的走廊与开放办公区，学生可以直接进入真实行业环境</figcaption>
     </figure>
   </div>
 </section>
@@ -815,19 +655,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="rail"><span class="rail-line"></span><span class="rail-tag">开放岗位</span></div>
       <div class="head-main">
         <span class="rail-inline">开放岗位</span>
-        <h2 class="sec-title">九个岗位，<br><span class="accent">台前幕后都有位置</span></h2>
+        <h2 class="sec-title">七个岗位，<br><span class="accent">台前幕后都有位置</span></h2>
         <p class="sec-sub">直播行业不是单一主播岗，而是一条多元协作的产业链。岗位的厚度，就是你选择方向的宽度——按专业背景和兴趣对号入座，不必挤同一扇门。</p>
       </div>
     </div>
 
     <div class="jobs-top">
       <div class="filters" role="group" aria-label="按岗位方向筛选">
-        <button class="chip" data-filter="all" aria-pressed="true">全部岗位<i>9</i></button>
-        <button class="chip" data-filter="live" aria-pressed="false">直播输出<i>3</i></button>
-        <button class="chip" data-filter="back" aria-pressed="false">内容与后台<i>4</i></button>
+        <button class="chip" data-filter="all" aria-pressed="true">全部岗位<i>7</i></button>
+        <button class="chip" data-filter="live" aria-pressed="false">直播输出<i>2</i></button>
+        <button class="chip" data-filter="back" aria-pressed="false">内容与后台<i>3</i></button>
         <button class="chip" data-filter="support" aria-pressed="false">配套赋能<i>2</i></button>
       </div>
-      <span class="count" id="jobCount" aria-live="polite">当前显示 9 个岗位</span>
+      <span class="count" id="jobCount" aria-live="polite">当前显示 7 个岗位</span>
     </div>
 
     <div class="jobs" id="jobList">
@@ -839,14 +679,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <p class="job-one">多人同屏互动直播，配合节奏完成互动、PK、才艺与话题，靠团队默契把一场直播撑住。</p>
         <div class="job-tags"><span>专业不限</span><span>普通话清晰</span><span>接受晚班</span></div>
         <div class="job-foot">
-          <div class="pay"><small>综合月薪参考</small><b>6,000–15,000<i>元</i></b></div>
+          <div class="pay"><small>综合月薪参考</small><b>5,000–15,000<i>元</i></b></div>
           <button class="job-toggle" aria-expanded="false" aria-controls="jd1">岗位详情
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
         </div>
         <div class="job-detail" id="jd1">
           <div class="jd-block"><h5>工作内容</h5><ul><li>与团队同屏开播，完成互动、才艺、话题与 PK 环节</li><li>配合运营完成脚本、节奏与话术准备</li><li>维护直播间氛围与粉丝关系，参与复盘</li></ul></div>
-          <div class="jd-block"><h5>专业与要求</h5><ul><li>专业不限；播音主持、表演、音乐舞蹈、空乘、学前教育等优先</li><li>镜头表现力与临场反应，普通话清晰，无明显口音障碍</li><li>接受直播时段改动（早/晚）；身高形象无硬性门槛，有才艺加分</li></ul></div>
+          <div class="jd-block"><h5>专业与要求</h5><ul><li>专业不限；播音主持、表演、音乐舞蹈、空乘、学前教育等优先</li><li>镜头表现力与临场反应，普通话清晰，无明显口音障碍</li><li>接受 17:00–23:00 时段轮班；身高形象无硬性门槛，有才艺加分</li></ul></div>
         </div>
       </article>
 
@@ -865,36 +705,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         </div>
         <div class="job-detail" id="jd2">
           <div class="jd-block"><h5>工作内容</h5><ul><li>独立完成单场直播的选题、开场、控场与收尾</li><li>维护账号人设与内容更新节奏，配合短视频引流</li><li>按周复盘数据，调整时段、话术与内容结构</li></ul></div>
-          <div class="jd-block"><h5>专业与要求</h5><ul><li>专业不限；有稳定内容方向（聊天、才艺、游戏、情感、知识分享均可）</li><li>能每周稳定开播 6 天以上，具备基本账号运营意识</li><li>有个人账号作品、短视频或舞台经历者优先（投递时附作品链接）</li></ul></div>
+          <div class="jd-block"><h5>专业与要求</h5><ul><li>专业不限；有稳定内容方向（聊天、才艺、情感、知识分享均可）</li><li>能每周稳定开播 6 天以上，具备基本账号运营意识</li><li>有个人账号作品、短视频或舞台经历者优先（投递时附作品链接）</li></ul></div>
         </div>
       </article>
-
-      <article class="job" data-group="live">
-        <div class="job-head">
-          <div><span class="job-idx">03 / 直播输出</span><h3 class="job-name">带货主播</h3></div>
-          <span class="job-tag">台前</span>
-        </div>
-        <p class="job-one">把商品讲清楚、把节奏带起来，用话术与信任完成转化，收入与人效直接挂钩。</p>
-        <div class="job-tags"><span>口条清晰</span><span>抗压</span><span>品类熟悉</span></div>
-        <div class="job-foot">
-          <div class="pay"><small>综合月薪参考</small><b>5,000–8,000<i>元</i></b></div>
-          <button class="job-toggle" aria-expanded="false" aria-controls="jd3">岗位详情
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-        </div>
-        <div class="job-detail" id="jd3">
-          <div class="jd-block"><h5>工作内容</h5><ul><li>按排品完成讲解、比价、憋单与逼单，控制整场节奏</li><li>参与选品与卖点提炼，配合投流调整话术</li><li>对 GMV、转化率、停留时长等核心指标负责</li></ul></div>
-          <div class="jd-block"><h5>专业与要求</h5><ul><li>专业不限；市场营销、电子商务、播音主持、汉语言等优先</li><li>口条清晰、抗压强、临场反应快；熟悉美妆、食品、服饰任一品类更好</li><li>能接受以数据为核心的考核方式，接受大促期间高强度排班</li></ul></div>
-        </div>
-      </article>
-
 
       <article class="job" data-group="back">
         <div class="job-head">
-          <div><span class="job-idx">04 / 内容与后台</span><h3 class="job-name">直播运营</h3></div>
+          <div><span class="job-idx">03 / 内容与后台</span><h3 class="job-name">直播运营</h3></div>
           <span class="job-tag">幕后</span>
         </div>
-        <p class="job-one">决定一场直播的直播节奏把控、场控互动等，从策划到复盘全程负责。</p>
+        <p class="job-one">决定一场直播“讲什么、卖给谁、怎么放大”，从策划到复盘全程负责。</p>
         <div class="job-tags"><span>数据敏感</span><span>策划能力</span><span>会投流</span></div>
         <div class="job-foot">
           <div class="pay"><small>综合月薪参考</small><b>4,000–6,000<i>元</i></b></div>
@@ -910,30 +730,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
       <article class="job" data-group="back">
         <div class="job-head">
-          <div><span class="job-idx">05 / 内容与后台</span><h3 class="job-name">AI 创作</h3></div>
-          <span class="job-tag">幕后</span>
-        </div>
-        <p class="job-one">用 AI 工具把脚本、图文、分镜和数字人素材批量做出来，让内容产能跟上开播频率。</p>
-        <div class="job-tags"><span>会用 AI 工具</span><span>有审美</span><span>能写脚本</span></div>
-        <div class="job-foot">
-          <div class="pay"><small>综合月薪参考</small><b>4,000–6,000<i>元</i></b></div>
-          <button class="job-toggle" aria-expanded="false" aria-controls="jd6">岗位详情
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-        </div>
-        <div class="job-detail" id="jd5">
-          <div class="jd-block"><h5>工作内容</h5><ul><li>产出直播脚本、短视频文案、图文与封面素材</li><li>用文生图 / 文生视频 / 数字人工具完成批量内容生产</li><li>建立可复用的提示词与素材库，提高团队产能</li></ul></div>
-          <div class="jd-block"><h5>专业与要求</h5><ul><li>数字媒体、广告学、广播电视编导、汉语言文学、视觉传达等优先</li><li>熟悉主流 AI 创作工具，有作品集（脚本 / 图文 / 短片）</li><li>有叙事能力和审美判断，能分辨“能看”和“好看”</li></ul></div>
-        </div>
-      </article>
-
-      <article class="job" data-group="back">
-        <div class="job-head">
-          <div><span class="job-idx">06 / 内容与后台</span><h3 class="job-name">摄影 · 摄像</h3></div>
+          <div><span class="job-idx">04 / 内容与后台</span><h3 class="job-name">摄影 · 摄像</h3></div>
           <span class="job-tag">幕后</span>
         </div>
         <p class="job-one">机位、灯光、构图、运镜——直播间画面的质感，基本由你决定。</p>
-        <div class="job-tags"><span>懂布光</span><span>会剪辑</span><span>有作品集</span></div>
+        <div class="job-tags"><span>懂布光</span><span>会剪辑</span><span>有作品集</span><span>有拍抖音作品经验优先</span></div>
         <div class="job-foot">
           <div class="pay"><small>综合月薪参考</small><b>4,000–6,000<i>元</i></b></div>
           <button class="job-toggle" aria-expanded="false" aria-controls="jd7">岗位详情
@@ -948,7 +749,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
       <article class="job" data-group="back">
         <div class="job-head">
-          <div><span class="job-idx">07 / 内容与后台</span><h3 class="job-name">直播主持</h3></div>
+          <div><span class="job-idx">05 / 内容与后台</span><h3 class="job-name">直播主持</h3></div>
           <span class="job-tag">台前</span>
         </div>
         <p class="job-one">大场活动、连麦、串场口播都归你，把整场直播的“场”串起来。</p>
@@ -968,7 +769,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
       <article class="job" data-group="support">
         <div class="job-head">
-          <div><span class="job-idx">08 / 配套赋能</span><h3 class="job-name">化妆造型师</h3></div>
+          <div><span class="job-idx">06 / 配套赋能</span><h3 class="job-name">化妆造型师</h3></div>
           <span class="job-tag">配套</span>
         </div>
         <p class="job-one">镜头妆、发型、服装搭配——主播上镜的第一层“信任感”，是你给的。</p>
@@ -987,7 +788,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
       <article class="job" data-group="support">
         <div class="job-head">
-          <div><span class="job-idx">09 / 配套赋能</span><h3 class="job-name">舞蹈老师</h3></div>
+          <div><span class="job-idx">07 / 配套赋能</span><h3 class="job-name">舞蹈老师</h3></div>
           <span class="job-tag">配套</span>
         </div>
         <p class="job-one">形体、开场舞、团播编排，让镜头里的动作好看，也让新人不再手脚僵硬。</p>
@@ -1031,7 +832,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
 
       <div class="m-q" data-q="3">
-        <p><b>03</b>直播时段改动（早/晚）你能接受吗？</p>
+        <p><b>03</b>晚间直播时段（17:00–23:00）你能接受吗？</p>
         <div class="m-opts">
           <button class="m-opt" data-tag="night-ok">可以，作息能调</button>
           <button class="m-opt" data-tag="day-only">更希望白班</button>
@@ -1059,7 +860,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
     </div>
 	
-	
+	<video
+			  src="video/show-reel1.mp4"
+			  controls
+			  poster="video/cover.jpg"
+			  
+			  style="width:100%;max-width:600px;height:auto;display:block;"
+	>
+	<source src="video/show-reel1.mp4" type="video/mp4">
+			    浏览器不支持视频
+		  </video>
+	<video
+	          src="video/show-reel2.mp4"
+	          controls
+	          poster="video/cover.jpg"
+	          
+	          style="width:100%;max-width:600px;height:auto;display:block;"
+	>
+	<source src="video/show-reel2.mp4" type="video/mp4">
+	浏览器不支持视频
+	</video>
 
 <!-- ===== 薪资待遇 ===== -->
 <section class="sec" id="salary">
@@ -1110,7 +930,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           <div><b>1500<em>万</em></b><small>行业仍存人才缺口</small></div>
           <div><b>4500<em>万</em></b><small>人社部预测数字化人才缺口</small></div>
         </div>
-        <p class="jobs-note" style="margin-top:22px">我们给的薪资结构：保底 + 场次 / 项目绩效 + 提成或补贴。每月结算，明细透明；晋升评审每季度一次。</p>
+        <p class="jobs-note" style="margin-top:22px">我们给的薪资结构：底薪 + 场次 / 项目绩效 + 提成或补贴。每月结算，明细透明；晋升评审每季度一次。</p>
       </div>
     </div>
 
@@ -1121,17 +941,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           <tr><th scope="col">岗位</th><th scope="col">参考月薪</th><th scope="col">薪资结构</th></tr>
         </thead>
         <tbody>
-          <tr><td>团播主播</td><td>6,000–15,000<span> 元</span></td><td>保底 + 绩效奖励 + 礼物分成</td></tr>
-          <tr><td>个播主播</td><td>5,000–8,000<span> 元</span></td><td>保底 + 绩效奖励 + 礼物分成</td></tr>
-          <tr><td>带货主播</td><td>5,000–8,000<span> 元</span></td><td>保底 + GMV 提成 + 专场奖励</td></tr>
-    
-          <tr><td>直播运营</td><td>4,000–6,000<span> 元</span></td><td>保底 + 提成</td></tr>
-          <tr><td>AI 创作</td><td>4,000–6,000<span> 元</span></td><td>保底 + 产能绩效</td></tr>
-          <tr><td>摄影 · 摄像</td><td>4,000–6,000<span> 元</span></td><td>保底 + 提成</td></tr>
-          <tr><td>直播主持</td><td>4,000–7,000<span> 元</span></td><td>保底 + 提成</td></tr>
-          
-          <tr><td>化妆造型师</td><td>4,000–5,000<span> 元</span></td><td>保底 </td></tr>
-          <tr><td>舞蹈老师</td><td>5,000–6,000<span> 元</span></td><td>保底 </td></tr>
+          <tr><td>团播主播</td><td>5,000–15,000<span> 元</span></td><td>底薪 + 时长绩效 + 礼物分成</td></tr>
+          <tr><td>个播主播</td><td>5,000–8,000<span> 元</span></td><td>底薪 + 人气绩效 + 礼物分成</td></tr>
+          <tr><td>直播运营</td><td>4,000–6,000<span> 元</span></td><td>底薪 + 项目绩效 + 年终</td></tr>
+          <tr><td>摄影 · 摄像</td><td>4,000–6,000<span> 元</span></td><td>底薪 + 项目 / 场次补贴</td></tr>
+          <tr><td>直播主持</td><td>4,000–7,000<span> 元</span></td><td>底薪 + 场次补贴</td></tr>
+          <tr><td>化妆造型师</td><td>4,000–5,000<span> 元</span></td><td>底薪 + 妆造场次补贴</td></tr>
+          <tr><td>舞蹈老师</td><td>5,000–6,000<span> 元</span></td><td>底薪 + 课时费</td></tr>
         </tbody>
       </table>
     </div>
@@ -1222,7 +1038,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
             </div>
             <div class="perk">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 5a10 10 0 11-14 14"/><path d="M20 3v4h-4"/><circle cx="12" cy="12" r="3"/></svg>
-              <b>夜班保障</b><small>提供住宿（周边小区房），路程距离短</small>
+              <b>夜班保障</b><small>晚班打车报销，夜宵与休息区常备</small>
             </div>
             <div class="perk">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l2.6 5.8 6.4.7-4.8 4.3 1.3 6.3L12 17.5 7.5 20l1.3-6.3L4 9.5l6.4-.7z"/></svg>
@@ -1301,7 +1117,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <!-- ===== 联系 ===== -->
 <section class="contact" id="contact">
-  <div class="contact-bg" aria-hidden="true"><img src="img/image48.jpeg" alt=""></div>
+  <div class="contact-bg" aria-hidden="true"><img src="assets/team.jpg" alt=""></div>
   <div class="wrap contact-inner">
     <div class="reveal">
       <h2 class="contact-title"><span>让每个学生</span><span class="thin">都能被看见</span></h2>
@@ -1326,7 +1142,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </div>
     <div class="reveal">
       <div class="qr-card">
-        <img src="img/image49.jpeg" alt="星秀互娱招聘微信二维码">
+        <img src="assets/qr-wechat.jpg" alt="星秀互娱招聘微信二维码">
         <p>扫码添加，备注「应聘 + 岗位」</p>
       </div>
     </div>
